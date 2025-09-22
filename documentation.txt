@@ -1,0 +1,12 @@
+For pushing docker images to google cloud:
+1. Create a Artifact Registry on google console to hold all containers
+2. Use "gcloud builds submit --tag us-central1-docker.pkg.dev/$PROJECT_ID/ARTIFACT_REGISTRY_NAME/PYTHON_FILE
+    - Assuming the artifact registry is on us-central1 servers
+3. Go to cloud run on console, create instance using image from artifact registry
+    - Add variables and secrets for .env variables
+    - May have to edit service role account of secret access
+
+Message Queue Setup:
+1. Create lesson topic in pub/sub
+2. Create service account with role of cloud run invoker
+3. Create pub/sub subscription with push for lesson topic and add authentication->service account you created

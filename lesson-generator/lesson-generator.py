@@ -46,6 +46,7 @@ async def pubsub_push(request: Request):
     user_id = payload.get("user_id")
     prompt = payload.get("prompt")
     voice_gender = payload.get("gender") or "female"
+    desired_length = payload.get("desired_length")
     
     if not prompt or not user_id or not lesson_id:
         return {
@@ -138,9 +139,10 @@ def synthesize_text(lesson):
 
 def update_lesson_with_audio(lesson_id: str, audio_uri: str, text:str):
     lesson_ref = db.collection("lessons").document(lesson_id)
-    if not lesson_ref.exists:
+    lesson_doc = lesson_ref.get()
+    if not lesson_doc.exists:
         return False
-    lesson_ref.set({
+    lesson_ref.update({
         "status": "complete",
         "audio_uri": audio_uri,
         "text": text,
